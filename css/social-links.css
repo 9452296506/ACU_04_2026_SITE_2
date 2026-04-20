@@ -1,0 +1,302 @@
+/* Social Links Widget Styles */
+.social-links-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.social-links-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Основная кнопка */
+.social-links-btn-input {
+    display: none;
+}
+
+.social-links-btn-label {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #007b71 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 123, 113, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1001;
+}
+
+.social-links-btn-label:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 123, 113, 0.4);
+}
+
+/* Иконки в кнопке */
+.social-links-icon-write {
+    width: 35px;
+    height: 32px;
+    transition: all 0.3s ease;
+}
+
+.social-links-icon-close {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    opacity: 0;
+    transform: rotate(45deg);
+    transition: all 0.3s ease;
+}
+
+/* Состояние открытого меню */
+.social-links-btn-input:checked ~ .social-links-btn-label .social-links-icon-write {
+    opacity: 0;
+    transform: rotate(-45deg);
+}
+
+.social-links-btn-input:checked ~ .social-links-btn-label .social-links-icon-close {
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+/* Социальные иконки */
+.social-links-icon-link {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: absolute;
+    bottom: 0;
+    right: 5px;
+    opacity: 0;
+    transform: scale(0) translateY(0);
+    transition: all 0.3s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Анимация появления иконок */
+.social-links-btn-input:checked ~ .social-links-icon-link {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Динамическое позиционирование иконок */
+.social-links-btn-input:checked ~ .social-links-icon-link {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Позиции для разного количества иконок - сдвинуты выше */
+.social-links-wrapper[data-icons="1"] .social-links-icon-link:nth-of-type(2) {
+    transform: scale(0) translateY(-85px);
+    transition-delay: 0.1s;
+}
+
+.social-links-wrapper[data-icons="2"] .social-links-icon-link:nth-of-type(2) {
+    transform: scale(0) translateY(-85px);
+    transition-delay: 0.1s;
+}
+.social-links-wrapper[data-icons="2"] .social-links-icon-link:nth-of-type(3) {
+    transform: scale(0) translateY(-155px);
+    transition-delay: 0.2s;
+}
+
+.social-links-wrapper[data-icons="3"] .social-links-icon-link:nth-of-type(2) {
+    transform: scale(0) translateY(-85px);
+    transition-delay: 0.1s;
+}
+.social-links-wrapper[data-icons="3"] .social-links-icon-link:nth-of-type(3) {
+    transform: scale(0) translateY(-155px);
+    transition-delay: 0.2s;
+}
+.social-links-wrapper[data-icons="3"] .social-links-icon-link:nth-of-type(4) {
+    transform: scale(0) translateY(-225px);
+    transition-delay: 0.3s;
+}
+
+.social-links-wrapper[data-icons="4"] .social-links-icon-link:nth-of-type(2) {
+    transform: scale(0) translateY(-85px);
+    transition-delay: 0.1s;
+}
+.social-links-wrapper[data-icons="4"] .social-links-icon-link:nth-of-type(3) {
+    transform: scale(0) translateY(-155px);
+    transition-delay: 0.2s;
+}
+.social-links-wrapper[data-icons="4"] .social-links-icon-link:nth-of-type(4) {
+    transform: scale(0) translateY(-225px);
+    transition-delay: 0.3s;
+}
+.social-links-wrapper[data-icons="4"] .social-links-icon-link:nth-of-type(5) {
+    transform: scale(0) translateY(-295px);
+    transition-delay: 0.4s;
+}
+
+.social-links-wrapper[data-icons="5"] .social-links-icon-link:nth-of-type(2) {
+    transform: scale(0) translateY(-85px);
+    transition-delay: 0.1s;
+}
+.social-links-wrapper[data-icons="5"] .social-links-icon-link:nth-of-type(3) {
+    transform: scale(0) translateY(-155px);
+    transition-delay: 0.2s;
+}
+.social-links-wrapper[data-icons="5"] .social-links-icon-link:nth-of-type(4) {
+    transform: scale(0) translateY(-225px);
+    transition-delay: 0.3s;
+}
+.social-links-wrapper[data-icons="5"] .social-links-icon-link:nth-of-type(5) {
+    transform: scale(0) translateY(-295px);
+    transition-delay: 0.4s;
+}
+.social-links-wrapper[data-icons="5"] .social-links-icon-link:nth-of-type(6) {
+    transform: scale(0) translateY(-365px);
+    transition-delay: 0.5s;
+}
+
+/* Анимация при открытии - сдвигаем выше */
+.social-links-btn-input:checked ~ .social-links-icon-link:nth-of-type(2) {
+    transform: scale(1) translateY(-85px) !important;
+}
+.social-links-btn-input:checked ~ .social-links-icon-link:nth-of-type(3) {
+    transform: scale(1) translateY(-155px) !important;
+}
+.social-links-btn-input:checked ~ .social-links-icon-link:nth-of-type(4) {
+    transform: scale(1) translateY(-225px) !important;
+}
+.social-links-btn-input:checked ~ .social-links-icon-link:nth-of-type(5) {
+    transform: scale(1) translateY(-295px) !important;
+}
+.social-links-btn-input:checked ~ .social-links-icon-link:nth-of-type(6) {
+    transform: scale(1) translateY(-365px) !important;
+}
+
+/* Hover эффекты для открытых иконок - только тень */
+.social-links-btn-input:checked ~ .social-links-icon-telegram-wrapper:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.social-links-btn-input:checked ~ .social-links-icon-whatsapp-wrapper:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.social-links-btn-input:checked ~ .social-links-icon-viber-wrapper:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.social-links-btn-input:checked ~ .social-links-icon-mail-wrapper:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.social-links-btn-input:checked ~ .social-links-icon-phone-wrapper:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Tooltip */
+.social-links-tooltip {
+    position: absolute;
+    right: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.social-links-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 5px solid rgba(0, 0, 0, 0.8);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+}
+
+.social-links-icon-link:hover .social-links-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-5px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .social-links-widget {
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .social-links-btn-label {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .social-links-icon-link {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .social-links-icon-link svg {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .social-links-tooltip {
+        display: none;
+    }
+}
+
+/* Анимация пульсации для привлечения внимания */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 12px rgba(0, 123, 113, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(0, 123, 113, 0.6);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(0, 123, 113, 0.3);
+    }
+}
+
+.social-links-btn-label {
+    animation: pulse 2s infinite;
+}
+
+.social-links-btn-input:checked ~ .social-links-btn-label {
+    animation: none;
+}
+
+/* Улучшенная доступность */
+.social-links-btn-label:focus,
+.social-links-icon-link:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Темная тема */
+@media (prefers-color-scheme: dark) {
+    .social-links-tooltip {
+        background: rgba(255, 255, 255, 0.9);
+        color: #000;
+    }
+    
+    .social-links-tooltip::after {
+        border-left-color: rgba(255, 255, 255, 0.9);
+    }
+}
